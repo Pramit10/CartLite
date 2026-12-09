@@ -175,8 +175,15 @@
     renderCart();
   }
 
+  let currentOrderId = "";
+
   function buildOrderText() {
     const { subtotal, tax, shipping, total } = calculateTotals();
+    const orderDate = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
     const name = customerName.value.trim() || "Customer";
     const note = customerNote.value.trim();
     const lines = state.cart.map((entry) => {
@@ -186,6 +193,8 @@
 
     return [
       `CartLite Order Request`,
+      `Order ID: ${currentOrderId}`,
+      `Date: ${orderDate}`,
       `Customer: ${name}`,
       note ? `Note: ${note}` : null,
       ``,
@@ -209,7 +218,10 @@
   function toggleModal(open) {
     checkoutModal.classList.toggle("hidden", !open);
     copyStatus.textContent = "";
-    if (open) orderPreview.textContent = buildOrderText();
+    if (open) {
+      currentOrderId = "CL-" + Math.floor(1000 + Math.random() * 9000);
+      orderPreview.textContent = buildOrderText();
+    }
   }
 
   // Event Listeners
