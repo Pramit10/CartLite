@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartLite — Minimalist Storefront</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>CartLite</span>
+      </div>
+      <button id="cartToggleBtn" class="cart-btn" aria-label="Open shopping cart">
+        <span>Cart</span>
+        <span id="cartBadge" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Everyday Desk &amp; Tech Essentials</h1>
+      <p>Fast client-side storefront with persistent cart state and instant WhatsApp or printable order checkout.</p>
+    </section>
+
+    <section class="controls" aria-label="Filter and search products">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search products (e.g., keyboard, earbuds, stand)..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="filter-row">
+        <div id="categoryFilters" class="pills" role="group" aria-label="Categories">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Desk">Desk</button>
+          <button class="pill" data-category="Audio">Audio</button>
+          <button class="pill" data-category="Accessories">Accessories</button>
+        </div>
+
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CartLite Headless Storefront</span>
+      <span class="version-pill">Release v1.1.0</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="drawerOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div id="shippingNotice" class="shipping-bar"></div>
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-line"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+      <div class="summary-line"><span>Estimated GST (18%)</span><span id="taxVal">₹0</span></div>
+      <div class="summary-line"><span>Shipping</span><span id="shippingVal">₹0</span></div>
+      <div class="summary-line total"><span>Total</span><span id="totalVal">₹0</span></div>
+      <div class="drawer-actions">
+        <button id="clearCartBtn" class="btn secondary">Clear</button>
+        <button id="openCheckoutBtn" class="btn primary">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="checkoutTitle">Order Summary</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="modal-body">
+        <label>
+          Full Name
+          <input type="text" id="customerName" required placeholder="Enter your name" />
+        </label>
+        <label>
+          Delivery City / Note (Optional)
+          <input type="text" id="customerNote" placeholder="e.g., Kolkata — deliver after 5 PM" />
+        </label>
+
+        <pre id="orderPreview" class="order-preview"></pre>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Order via WhatsApp</button>
+          <button type="button" id="copyOrderBtn" class="btn secondary">Copy Summary</button>
+          <button type="button" id="printOrderBtn" class="btn secondary">Print Receipt</button>
+        </div>
+        <p id="copyStatus" class="status-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
